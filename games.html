@@ -1,0 +1,67 @@
+<!-- New: Guess the Place Game Section -->
+<section id="guess-the-place" class="section" style="max-width: 700px; margin: 40px auto; text-align: center;">
+
+  <h2>🧠 Guess the Place - Sindh Edition</h2>
+
+  <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 20px; margin-top: 30px;">
+    
+    <!-- Left buttons -->
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+      <button onclick="checkAnswer('A')">Mohenjo-Daro</button>
+      <button onclick="checkAnswer('C')">Makli Necropolis</button>
+    </div>
+
+    <!-- Image in center -->
+    <img id="quiz-image" src="images/makli.jpeg" alt="Mystery Spot"
+         style="width: 100%; max-width: 350px; height: auto; border-radius: 10px; display: block; margin: 0 auto;" />
+
+    <!-- Right buttons -->
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+      <button onclick="checkAnswer('B')">Shah Jahan Mosque</button>
+      <button onclick="checkAnswer('D')">Kot Diji Fort</button>
+    </div>
+
+  </div>
+
+  <p id="quiz-result" style="margin-top: 30px; font-weight: bold; color: #0072ff;"></p>
+
+</section>
+
+<script>
+  const correctAnswer = 'C'; // Makli Necropolis
+  function checkAnswer(answer) {
+    const result = document.getElementById("quiz-result");
+    if (answer === correctAnswer) {
+      result.innerText = "✅ Correct! It's Makli Necropolis.";
+    } else {
+      result.innerText = "❌ Oops! Try again.";
+    }
+  }
+</script>
+
+<style>
+  #guess-the-place button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: rgba(145, 0, 0, 0.712);
+    color: #ffffff;
+    transition: background-color 0.3s ease;
+  }
+
+  #guess-the-place button:hover {
+    background-color: #0072ff;
+    color: white;
+  }
+
+  body {
+    background: linear-gradient(95deg, #8c829b, #00fffd);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+  }
+</style>

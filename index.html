@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sindh Tourism - Explore Heritage</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Added styles for Did You Know section */
+    #did-you-know {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-radius: 15px;
+      max-width: 900px;
+      margin: 40px auto;
+    }
+    #did-you-know h2 {
+      font-weight: 700;
+      font-size: 2rem;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+    #did-you-know p {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-top: 20px;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+<nav>
+  <div class="nav-left">
+    <div class="logo">Sindh Tourism</div>
+  </div>
+  <div class="nav-center">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="map.html">Map View</a></li>
+      <li><a href="games.html">Daily Games</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <input
+      type="text"
+      id="nav-search-input"
+      placeholder="Search places..."
+      oninput="searchPlaceInNav()"
+      autocomplete="off"
+    />
+    <div id="nav-search-result" class="nav-search-result"></div>
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+  <section id="home" class="cover">
+    <div class="cover-text">
+      <h1>Welcome to Sindh Tourism</h1>
+    </div>
+  </section>
+
+  <!-- Tourist Spots -->
+  <section id="spots" class="spots">
+    <h2>Famous Tourist Places</h2>
+    <div class="grid">
+     <div class="spot" onclick="openModal('Mohenjo-Daro')">
+  <img src="images/Mohenjo daro_ A Old Place of mohenjo daro….jpeg" alt="Mohenjo-Daro" />
+  <h3>Mohenjo-Daro</h3>
+  <a href="javascript:void(0)" class="view-more">View More</a>
+</div>
+
+      <div class="spot" onclick="openModal('Makli Necropolis')">
+        <img src="images/makli.jpeg" alt="Makli Necropolis" />
+        <h3>Makli Necropolis</h3>
+      </div>
+      <div class="spot" onclick="openModal('Shah Jahan Mosque')">
+        <img src="images/shahjahan.jpeg" alt="Shah Jahan Mosque" />
+        <h3>Shah Jahan Mosque</h3>
+      </div>
+      <div class="spot" onclick="openModal('Ranikot Fort')">
+        <img src="images/rani.jpeg" alt="Ranikot Fort" />
+        <h3>Ranikot Fort</h3>
+      </div>
+      <div class="spot" onclick="openModal('Kot Diji Fort')">
+        <img src="images/Kot+Diji+Fort, Pakistan.jpeg" alt="Kot Diji Fort" />
+        <h3>Kot Diji Fort</h3>
+      </div>
+      <div class="spot" onclick="openModal('Chaukhandi Tombs')">
+        <img src="images/“Chaukhandi Tombs, an early Islamic cemetery in….jpeg" alt="Chaukhandi Tombs" />
+        <h3>Chaukhandi Tombs</h3>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-hash">
+  <img src="images/ChatGPT Image Aug 21, 2025, 04_23_30 PM.png" alt="">
+  </div>
+
+  <!-- Did You Know? Rotating Facts Section -->
+  <section id="did-you-know" class="section">
+    <h2>💡 Did You Know?</h2>
+    <p id="fact-text"></p>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>© 2025 Sindh Tourism | Designed by Ashfaque Hussain 💖</p>
+  </footer>
+
+  <script>
+
+
+
+
+    const descriptions = {
+      "Mohenjo-Daro": "Mohenjo-Daro is an ancient Indus Valley Civilization site...",
+      "Makli Necropolis": "Makli Necropolis in Thatta is one of the largest graveyards...",
+      "Shah Jahan Mosque": "Shah Jahan Mosque is famous for its stunning tile work and architecture.",
+      "Ranikot Fort": "Ranikot Fort is one of the largest forts in the world, often called the 'Great Wall of Sindh'.",
+      "Kot Diji Fort": "Kot Diji Fort is an important historical fort in Sindh.",
+      "Chaukhandi Tombs": "Chaukhandi Tombs are an early Islamic cemetery with intricately carved sandstone tombs."
+    };
+
+    function openModal(place) {
+      document.getElementById("modal-title").innerText = place;
+      document.getElementById("modal-text").innerText = descriptions[place] || "Information coming soon.";
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    // Did You Know facts array
+    const facts = [
+      "Sindh is home to Mohenjo-Daro, one of the world's oldest cities, dating back over 4,500 years!",
+      "The Makli Necropolis in Thatta is one of the largest funerary sites in the world.",
+      "Shah Jahan Mosque is famous for its extensive tile work and unique architecture.",
+      "Ranikot Fort is one of the largest forts in the world, often called the 'Great Wall of Sindh'.",
+      "Sindh's heritage sites are recognized by UNESCO for their historical significance."
+    ];
+
+    let currentFactIndex = 0;
+    const factText = document.getElementById("fact-text");
+
+    function rotateFacts() {
+      factText.textContent = facts[currentFactIndex];
+      currentFactIndex = (currentFactIndex + 1) % facts.length;
+    }
+
+    // Start rotating facts on page load and rotate every 6 seconds
+    rotateFacts();
+    setInterval(rotateFacts, 6000);
+
+
+
+
+
+    const placesInfo = {
+  "Mohenjo-Daro": {
+    description: "Mohenjo-Daro is an ancient Indus Valley Civilization site, known for its advanced urban planning.",
+    bestTime: "October to March is the best time to visit Mohenjo-Daro due to cooler weather."
+  },
+  "Makli Necropolis": {
+    description: "Makli Necropolis in Thatta is one of the largest funerary sites in the world.",
+    bestTime: "Visit between November and February for pleasant weather."
+  },
+  "Shah Jahan Mosque": {
+    description: "Shah Jahan Mosque is famous for its beautiful tile work and architecture.",
+    bestTime: "Best visited from October to March."
+  },
+  "Ranikot Fort": {
+    description: "Ranikot Fort, also called the Great Wall of Sindh, is one of the world's largest forts.",
+    bestTime: "October to March is ideal due to mild temperatures."
+  },
+  "Kot Diji Fort": {
+    description: "Kot Diji Fort is a historic fort offering stunning views and rich history.",
+    bestTime: "Visit between November and March for best experience."
+  },
+  "Chaukhandi Tombs": {
+    description: "Chaukhandi Tombs are early Islamic sandstone tombs with intricate carvings.",
+    bestTime: "October to February offers best weather for sightseeing."
+  }
+};
+
+function searchPlaceInNav() {
+  const input = document.getElementById('nav-search-input').value.trim().toLowerCase();
+  const resultDiv = document.getElementById('nav-search-result');
+
+  if (input.length === 0) {
+    resultDiv.style.display = "none";
+    resultDiv.innerHTML = "";
+    return;
+  }
+
+  // Find places that start with input (case insensitive)
+  const matchedPlaces = Object.keys(placesInfo).filter(place =>
+    place.toLowerCase().startsWith(input)
+  );
+
+  if (matchedPlaces.length > 0) {
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = matchedPlaces.map(place => {
+      const info = placesInfo[place];
+      return `<div style="padding: 6px 8px; cursor: pointer;" onclick="selectPlace('${place}')">
+                <strong>${place}</strong><br>
+                <small>Best time: ${info.bestTime}</small>
+              </div>`;
+    }).join('');
+  } else {
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = "No matching places.";
+  }
+}
+
+function selectPlace(place) {
+  const resultDiv = document.getElementById('nav-search-result');
+  const input = document.getElementById('nav-search-input');
+
+  const info = placesInfo[place];
+  resultDiv.innerHTML = `<strong>${place}</strong><br>${info.description}<br><em>Best time to visit:</em> ${info.bestTime}`;
+}
+
+  </script>
+<script src="https://unpkg.com/@studio-freight/lenis@latest/bundled/lenis.min.js"></script>
+<script>
+  const lenis = new Lenis({
+    duration: 0.8,       // lower = faster
+    smooth: true,
+    smoothTouch: false,  // disable extra smoothing on touch (helps lag)
+  })
+
+  function raf(time) {
+    lenis.raf(time)
+    requestAnimationFrame(raf)
+  }
+
+  requestAnimationFrame(raf)
+</script>
+
+
+
+</body>
+</html>

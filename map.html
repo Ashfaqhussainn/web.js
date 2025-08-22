@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Map of Sindh</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="map.html">Map View</a></li>
+      <li><a href="virtual-tour.html">Virtual Tour</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h2>🗺️ Interactive Map of Sindh</h2>
+  <div id="map" style="height: 600px;"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([25.8943, 68.5247], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var places = [
+      {
+        name: "Mohenjo-Daro",
+        coords: [27.3285, 68.1385],
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Mohenjo-daro.jpg/320px-Mohenjo-daro.jpg",
+        desc: "An ancient Indus Valley Civilization site."
+      },
+      {
+        name: "Makli Necropolis",
+        coords: [24.7498, 67.9106],
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Makli_necropolis.jpg/320px-Makli_necropolis.jpg",
+        desc: "One of the largest funerary sites in the world."
+      },
+      {
+        name: "Ranikot Fort",
+        coords: [25.8894, 67.9109],
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ranikot_Fort_2.jpg/320px-Ranikot_Fort_2.jpg",
+        desc: "Known as the 'Great Wall of Sindh'."
+      },
+      {
+        name: "Kot Diji Fort",
+        coords: [27.3400, 68.7100],
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Kotdiji_Fort_Sindh.jpg/320px-Kotdiji_Fort_Sindh.jpg",
+        desc: "Historic fort built in the 18th century."
+      },
+      {
+        name: "Shah Jahan Mosque",
+        coords: [24.7518, 67.9230],
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Shah_Jahan_Mosque_Thatta.jpg/320px-Shah_Jahan_Mosque_Thatta.jpg",
+        desc: "Built by Mughal Emperor Shah Jahan in 1647."
+      },
+      {
+        name: "Chaukhandi Tombs",
+        coords: [24.8081, 67.2012],
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Chaukhandi_tombs.jpg/320px-Chaukhandi_tombs.jpg",
+        desc: "Unique sandstone tombs near Karachi."
+      }
+    ];
+
+    places.forEach(place => {
+      L.marker(place.coords).addTo(map)
+        .bindPopup(`<b>${place.name}</b><br>
+                    <img src="${place.img}" width="200"><br>
+                    ${place.desc}`);
+    });
+  </script>
+</body>
+</html>
